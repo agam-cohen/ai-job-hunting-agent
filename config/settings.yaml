@@ -1,0 +1,37 @@
+# Pipeline behaviour. Secrets go in .env, not here.
+
+matching:
+  threshold: 75                 # jobs scoring >= this get a tailored CV + outreach pack (only high-chance roles)
+  student_or_junior_only: true  # roles that aren't student/intern/junior/graduate are never prepared
+  max_scored_per_run: 40        # cap on detailed (LLM) analyses per run, protects API cost
+  # Weight of the LLM score vs the offline keyword score when both exist (0..1)
+  llm_weight: 0.8
+
+tailoring:
+  max_projects: 4
+  max_bullets_per_entry: 3
+  max_experience_entries: 3
+  formats: [md, docx, pdf]      # md is always written
+
+llm:
+  enabled: true                 # used only if ANTHROPIC_API_KEY is set in .env
+  model: claude-sonnet-5-5      # override with LLM_MODEL in .env
+  max_tokens: 2500
+  temperature: 0.2
+
+digest:
+  max_jobs: 15
+  attach_files: true            # attach tailored PDF/DOCX to the email
+  max_attachments: 10
+  include_low_matches: 5        # also list the top N below-threshold jobs (title + score only)
+  followup_after_days: 7        # remind you about "Applied" jobs with no update after N days
+  send_when_empty: true         # still send a short "no new matches" email
+
+notifications:
+  email: true
+  whatsapp: true                # sends only once CALLMEBOT_APIKEY (or Twilio) is filled in .env
+
+http:
+  timeout_seconds: 25
+  delay_between_requests: 1.0   # be polite to career sites
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"

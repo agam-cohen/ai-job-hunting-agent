@@ -1,0 +1,5 @@
+{"jobs":[
+ {"id":111,"title":"Data Engineer","location":{"name":"Israel - Tel Aviv"},"absolute_url":"https://job-boards.greenhouse.io/forter/jobs/111","first_published":"2026-12-19","content":"&lt;p&gt;Build data pipelines with Spark, Airflow and Kafka. 3+ years of experience as a data engineer. Python, SQL, AWS.&lt;/p&gt;"},
+ {"id":112,"title":"Data Science Student","location":{"name":"Israel - Tel Aviv"},"absolute_url":"https://job-boards.greenhouse.io/forter/jobs/112","first_published":"2026-12-20","content":"&lt;p&gt;Student position, 3 days a week. Python, SQL, machine learning, scikit-learn, pandas. Experience with fraud data - advantage. LLMs a plus.&lt;/p&gt;"},
+ {"id":113,"title":"Billing Operations Specialist","location":{"name":"Israel - Tel Aviv"},"absolute_url":"https://job-boards.greenhouse.io/forter/jobs/113","content":"finance"}
+]}

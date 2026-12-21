@@ -1,0 +1,12 @@
+# secrets and personal data - never commit
+.env
+config/profile.json
+config/master_cv.md
+*.pdf
+*.docx
+data/
+output/
+logs/
+.venv/
+__pycache__/
+*.pyc

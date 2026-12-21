@@ -1,0 +1,473 @@
+{
+  "candidate": {
+    "name": "Your Name",
+    "name_he": "",
+    "email": "you@example.com",
+    "phone": "+972-5X-XXX-XXXX",
+    "linkedin": "linkedin.com/in/your-handle",
+    "github": "github.com/your-handle",
+    "location": "",
+    "university": "Ben-Gurion University of the Negev",
+    "university_aliases": [
+      "Ben-Gurion University",
+      "BGU",
+      "Ben Gurion University of the Negev"
+    ],
+    "degree": "B.Sc. Data Engineering",
+    "study_start": "2023-12",
+    "expected_graduation": "2027-07"
+  },
+  "targets": {
+    "role_types": [
+      "student",
+      "intern",
+      "junior",
+      "graduate",
+      "new grad 2027"
+    ],
+    "availability": "Student position: 3-4 days/week (~50% scope) until graduation; full-time from July 2027 (new-grad / 2027 graduate programs welcome)",
+    "domains": [
+      "ai",
+      "machine learning",
+      "data engineering",
+      "software engineering",
+      "data science",
+      "nlp",
+      "backend"
+    ],
+    "locations": [
+      "Tel Aviv",
+      "Herzliya",
+      "Petah Tikva",
+      "Ramat Gan",
+      "Holon",
+      "Rishon LeZion",
+      "Rehovot",
+      "Ness Ziona",
+      "Modiin",
+      "Lod",
+      "Airport City",
+      "Or Yehuda",
+      "Yehud",
+      "Rosh HaAyin",
+      "Kfar Saba",
+      "Hod HaSharon",
+      "Netanya",
+      "Ashdod",
+      "Ashkelon",
+      "Kiryat Gat",
+      "Be'er Sheva",
+      "Jerusalem",
+      "Hybrid",
+      "Remote"
+    ]
+  },
+  "skills": {
+    "_comment": "Skills you HAVE. weight 1-3 = how strongly you want to be matched on it. aliases are matched case-insensitively in job descriptions.",
+    "python": {
+      "weight": 3,
+      "aliases": [
+        "python"
+      ]
+    },
+    "sql": {
+      "weight": 3,
+      "aliases": [
+        "sql",
+        "postgresql",
+        "mysql",
+        "sqlite",
+        "bigquery"
+      ]
+    },
+    "pyspark": {
+      "weight": 3,
+      "aliases": [
+        "pyspark",
+        "spark",
+        "apache spark",
+        "databricks"
+      ]
+    },
+    "gcp": {
+      "weight": 2,
+      "aliases": [
+        "gcp",
+        "google cloud",
+        "dataproc",
+        "cloud storage"
+      ]
+    },
+    "c/c++": {
+      "weight": 2,
+      "aliases": [
+        "c++",
+        "c/c++",
+        "cpp"
+      ]
+    },
+    "streamlit": {
+      "weight": 1,
+      "aliases": [
+        "streamlit"
+      ]
+    },
+    "plotly": {
+      "weight": 1,
+      "aliases": [
+        "plotly",
+        "data visualization",
+        "dashboards"
+      ]
+    },
+    "pytorch": {
+      "weight": 3,
+      "aliases": [
+        "pytorch",
+        "torch"
+      ]
+    },
+    "numpy": {
+      "weight": 2,
+      "aliases": [
+        "numpy",
+        "pandas",
+        "scikit-learn",
+        "sklearn"
+      ]
+    },
+    "deep learning": {
+      "weight": 3,
+      "aliases": [
+        "deep learning",
+        "neural network",
+        "neural networks",
+        "cnn",
+        "computer vision"
+      ]
+    },
+    "machine learning": {
+      "weight": 3,
+      "aliases": [
+        "machine learning",
+        "ml ",
+        " ml",
+        "ml/",
+        "/ml",
+        "modeling",
+        "classification"
+      ]
+    },
+    "nlp": {
+      "weight": 3,
+      "aliases": [
+        "nlp",
+        "natural language",
+        "ner",
+        "named entity",
+        "bert",
+        "transformers",
+        "hugging face",
+        "huggingface",
+        "text"
+      ]
+    },
+    "llm": {
+      "weight": 3,
+      "aliases": [
+        "llm",
+        "llms",
+        "large language model",
+        "genai",
+        "generative ai",
+        "gen ai",
+        "ai agents",
+        "agentic",
+        "rag",
+        "prompt"
+      ]
+    },
+    "ai coding agents": {
+      "weight": 1,
+      "aliases": [
+        "claude code",
+        "copilot",
+        "ai-assisted",
+        "ai coding"
+      ]
+    },
+    "information retrieval": {
+      "weight": 2,
+      "aliases": [
+        "information retrieval",
+        "search engine",
+        "bm25",
+        "tf-idf",
+        "ranking",
+        "elasticsearch"
+      ]
+    },
+    "distributed systems": {
+      "weight": 2,
+      "aliases": [
+        "distributed",
+        "big data",
+        "large-scale data",
+        "large scale data",
+        "data pipelines",
+        "etl",
+        "data pipeline"
+      ]
+    },
+    "privacy/security": {
+      "weight": 2,
+      "aliases": [
+        "pii",
+        "privacy",
+        "data protection",
+        "presidio",
+        "redaction",
+        "security",
+        "network security",
+        "cyber",
+        "vulnerability",
+        "penetration testing"
+      ]
+    },
+    "git": {
+      "weight": 1,
+      "aliases": [
+        "git",
+        "github"
+      ]
+    },
+    "linux": {
+      "weight": 1,
+      "aliases": [
+        "linux",
+        "bash"
+      ]
+    },
+    "web development": {
+      "weight": 1,
+      "aliases": [
+        "web development",
+        "html",
+        "css",
+        "javascript",
+        "frontend",
+        "front-end"
+      ]
+    },
+    "algorithms": {
+      "weight": 2,
+      "aliases": [
+        "algorithms",
+        "data structures",
+        "algorithm"
+      ]
+    },
+    "statistics": {
+      "weight": 1,
+      "aliases": [
+        "statistics",
+        "statistical",
+        "probability",
+        "a/b test"
+      ]
+    },
+    "english/hebrew": {
+      "weight": 1,
+      "aliases": [
+        "hebrew",
+        "english"
+      ]
+    },
+    "java": {
+      "weight": 1,
+      "aliases": [
+        "java"
+      ]
+    },
+    "scikit-learn": {
+      "weight": 2,
+      "aliases": [
+        "scikit-learn",
+        "sklearn"
+      ]
+    },
+    "operating systems": {
+      "weight": 1,
+      "aliases": [
+        "operating systems",
+        "multithreading",
+        "multi-threading",
+        "concurrency"
+      ]
+    },
+    "etl": {
+      "weight": 2,
+      "aliases": [
+        "etl",
+        "data cleaning",
+        "data transformation"
+      ]
+    },
+    "excel": {
+      "weight": 1,
+      "aliases": [
+        "excel"
+      ]
+    },
+    "leadership": {
+      "weight": 1,
+      "aliases": [
+        "leadership",
+        "team player",
+        "teamwork"
+      ]
+    },
+    "hebrew tech terms": {
+      "weight": 2,
+      "aliases": [
+        "פיתוח תוכנה",
+        "מפתח",
+        "למידת מכונה",
+        "בינה מלאכותית",
+        "מדעי הנתונים",
+        "ניתוח נתונים",
+        "דאטה",
+        "נתונים",
+        "אלגוריתמ",
+        "מדעי המחשב",
+        "הנדסת נתונים",
+        "הנדסת תוכנה",
+        "תכנות"
+      ]
+    }
+  },
+  "gap_vocabulary": {
+    "_comment": "Common skills you DON'T list yet. If a job asks for them they show up as gaps.",
+    "terms": [
+      "scala",
+      "go ",
+      "golang",
+      "rust",
+      "c#",
+      ".net",
+      "typescript",
+      "react",
+      "node.js",
+      "kotlin",
+      "kubernetes",
+      "docker",
+      "terraform",
+      "aws",
+      "azure",
+      "kafka",
+      "airflow",
+      "dbt",
+      "snowflake",
+      "tensorflow",
+      "keras",
+      "jax",
+      "cuda",
+      "mlops",
+      "mlflow",
+      "verilog",
+      "systemverilog",
+      "vhdl",
+      "rtl",
+      "matlab",
+      "simulink",
+      "embedded",
+      "fpga",
+      "computer architecture",
+      "networking",
+      "tcp/ip",
+      "ci/cd",
+      "jenkins",
+      "microservices",
+      "graphql",
+      "mongodb",
+      "redis",
+      "power bi",
+      "tableau",
+      "security clearance",
+      "סיווג ביטחוני"
+    ]
+  },
+  "hard_negatives": {
+    "_comment": "Strong signals a job is not for you (score penalty).",
+    "terms": [
+      "verilog",
+      "systemverilog",
+      "rtl",
+      "asic",
+      "physical design",
+      "analog",
+      "board design",
+      "layout",
+      "mechanical engineering",
+      "chemical engineering",
+      "accounting",
+      "finance student",
+      "hr student",
+      "sales",
+      "account executive",
+      "legal",
+      "procurement",
+      "logistics"
+    ]
+  },
+  "prefilter": {
+    "_comment": "Applied to job TITLE before scoring. Cheap filter so only plausible roles get analysed.",
+    "exclude_title_regex": "\\b(senior|sr\\.?|staff|principal|lead|leader|manager|director|head|vp|architect|expert|chief|distinguished)\\b|בכיר|ראש צוות|מנהל",
+    "include_title_regex": "software|data|machine learning|\\bml\\b|\\bai\\b|algorithm|python|backend|back-end|developer|engineer|research|analyst|devops|cloud|nlp|vision|llm|genai|full.?stack|automation|student|intern|junior|graduate|תוכנה|נתונים|דאטה|אלגוריתם|פיתוח|מפתח|סטודנט|מהנדס",
+    "student_title_regex": "\\bstudent\\b|\\bintern\\b|\\binternship\\b|\\bgraduate\\b|new grad|\\bjunior\\b|\\bentry[- ]level\\b|\\b2027\\b|early career|university|סטודנט|ג'וניור|בוגר",
+    "require_israel_location": true,
+    "exclude_domain_title_regex": "\\b(rtl|asic|soc|dft|physical design|analog|layout|chip|silicon|clock|verification|board design|mechanical|practical engineering|technician|audit|ux|designer|sales|account executive|finance|accounting|legal|hr|recruit|marketing|procurement|logistics|payroll|billing|customer support|operations specialist)\\b|הנדסאי|כספים|שיווק|משאבי אנוש|רכש|מכונות",
+    "excluded_locations": [
+      "haifa",
+      "חיפה",
+      "ra'anana",
+      "raanana",
+      "רעננה",
+      "yokneam",
+      "yokne'am",
+      "יקנעם",
+      "karmiel",
+      "כרמיאל",
+      "kiryat bialik",
+      "קריית ביאליק",
+      "nesher",
+      "tirat carmel",
+      "migdal haemek",
+      "nazareth",
+      "נצרת",
+      "akko",
+      "acre",
+      "nahariya",
+      "kiryat shmona",
+      "tiberias",
+      "afula",
+      "misgav",
+      "matam",
+      "caesarea",
+      "zichron",
+      "hadera",
+      "north district",
+      "northern district",
+      "haifa district",
+      "north region",
+      "haifa region",
+      "קריות",
+      "גוש שגב",
+      "שגב",
+      "שלומי",
+      "תרדיון",
+      "משגב"
+    ],
+    "_comment_locations": "A job is dropped only if ALL its listed locations are excluded (e.g. 'Tel Aviv; Haifa' is kept)."
+  }
+}

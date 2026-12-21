@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  body{font-family:Segoe UI,Arial,sans-serif;color:#1d2433;background:#f4f6f9;margin:0;padding:0}
+  .wrap{max-width:760px;margin:0 auto;padding:20px}
+  h1{font-size:20px;margin:0 0 4px}
+  .sub{color:#5b6475;font-size:13px;margin-bottom:16px}
+  .card{background:#fff;border:1px solid #e1e5ec;border-radius:10px;padding:16px 18px;margin:14px 0}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .title{font-size:16px;font-weight:600;margin:0}
+  .meta{color:#5b6475;font-size:13px;margin-top:2px}
+  .score{font-weight:700;font-size:15px;border-radius:8px;padding:4px 10px;white-space:nowrap}
+  .s-high{background:#e3f6ea;color:#17703a}.s-mid{background:#fff4d6;color:#8a5a00}
+  h3{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#1f3a5f;margin:14px 0 6px}
+  ul{margin:0;padding-left:18px;font-size:14px;line-height:1.45}
+  .gap li{color:#8a3b12}
+  pre{white-space:pre-wrap;font-family:inherit;font-size:14px;background:#f7f8fb;border:1px solid #e6e9ef;
+      border-radius:6px;padding:10px;margin:0}
+  a.btn{display:inline-block;background:#1f3a5f;color:#fff !important;text-decoration:none;padding:7px 12px;
+        border-radius:6px;font-size:13px;margin:6px 6px 0 0}
+  .links a{font-size:13px;display:inline-block;margin:2px 10px 2px 0}
+  table.small{font-size:13px;border-collapse:collapse;width:100%}
+  table.small td{padding:4px 6px;border-bottom:1px solid #eef0f4}
+  .muted{color:#7a8294;font-size:12px}
+  .id{font-family:Consolas,monospace;font-size:12px;color:#7a8294}
+</style></head>
+<body><div class="wrap">
+  <h1>Job digest · {{ date }}</h1>
+  <div class="sub">{{ prepared|length }} strong match{{ '' if prepared|length == 1 else 'es' }} (score ≥ {{ threshold }})
+    · {{ n_new }} new postings checked · {{ n_sources_ok }}/{{ n_sources }} sources OK
+    {% if not llm %}· <b>offline mode</b> (no LLM key){% endif %}</div>
+
+  {% if not prepared %}
+  <div class="card">No new high-match roles today. {% if low %}Closest below-threshold roles are listed at the bottom.{% endif %}</div>
+  {% endif %}
+
+  {% for j in prepared %}
+  <div class="card">
+    <div class="top">
+      <div>
+        <p class="title">{{ j.title }}</p>
+        <div class="meta">{{ j.company }} · {{ j.location or 'Israel' }}{% if j.posted_at %} · {{ j.posted_at }}{% endif %}</div>
+        <div class="id">id: {{ j.job_id }}</div>
+      </div>
+      <div class="score {{ 's-high' if j.score >= 80 else 's-mid' }}">{{ j.score }}/100</div>
+    </div>
+    <a class="btn" href="{{ j.url }}">Open &amp; apply</a>
+
+    <h3>Why you're a great fit</h3>
+    <ul>{% for w in j.why_fit %}<li>{{ w }}</li>{% endfor %}</ul>
+    {% if j.gaps %}<h3>Gaps to address</h3><ul class="gap">{% for g in j.gaps %}<li>{{ g }}</li>{% endfor %}</ul>{% endif %}
+
+    <h3>Tailored CV (XYZ)</h3>
+    <ul>{% for c in j.cv_changes %}<li>{{ c }}</li>{% endfor %}</ul>
+    <div class="muted">Files: {{ j.cv_files|join(' · ') }}{% if j.attached %} (attached){% endif %}</div>
+
+    <h3>Recruiter note (copy-paste)</h3>
+    <pre>{{ j.recruiter_note }}</pre>
+
+    <h3>LinkedIn</h3>
+    <div class="links">{% for label, url in j.linkedin_links.items() %}<a href="{{ url }}">{{ label }}</a>{% endfor %}</div>
+    <div class="muted" style="margin:6px 0 4px">Connection request ({{ j.linkedin_connect|length }} chars):</div>
+    <pre>{{ j.linkedin_connect }}</pre>
+    <div class="muted" style="margin:6px 0 4px">Follow-up after they accept:</div>
+    <pre>{{ j.linkedin_followup }}</pre>
+    <div class="muted" style="margin-top:8px">Applied? Run: <span class="id">python -m jobagent set-status {{ j.job_id }} Applied</span></div>
+  </div>
+  {% endfor %}
+
+  {% if low %}
+  <div class="card"><h3 style="margin-top:0">Below threshold (FYI)</h3>
+    <table class="small">{% for j in low %}<tr><td>{{ j.score }}</td><td><a href="{{ j.url }}">{{ j.title }}</a></td><td>{{ j.company }}</td></tr>{% endfor %}</table>
+  </div>{% endif %}
+
+  {% if followups %}
+  <div class="card"><h3 style="margin-top:0">Follow-up reminders (applied ≥ {{ followup_days }} days ago)</h3>
+    <table class="small">{% for j in followups %}<tr><td><a href="{{ j.url }}">{{ j.title }}</a></td><td>{{ j.company }}</td><td class="id">{{ j.job_id }}</td></tr>{% endfor %}</table>
+  </div>{% endif %}
+
+  <div class="card"><h3 style="margin-top:0">Pipeline</h3>
+    <table class="small">
+      <tr>{% for s, n in counts.items() %}<td><b>{{ n }}</b> {{ s }}</td>{% endfor %}</tr>
+    </table>
+    <h3>Source health</h3>
+    <table class="small">{% for name, h in health.items() %}
+      <tr><td>{{ '✅' if h.ok and h.count else ('⚠️' if h.ok else '❌') }} {{ name }}</td><td>{{ h.count }} listed</td>
+          <td class="muted">{{ h.error or ('0 jobs: check link_regex/list_urls' if h.ok and not h.count else '') }}</td></tr>
+    {% endfor %}</table>
+  </div>
+  <div class="muted">Generated by your local job agent. Statuses: New → Prepared → Applied → Interview.</div>
+</div></body></html>

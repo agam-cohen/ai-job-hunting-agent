@@ -1,0 +1,221 @@
+# Career sources checked every morning. Add / remove freely.
+# verified: true = endpoint tested from your computer's browser on 21 Dec 2026.
+#
+# Types: workday | greenhouse | greenhouse_boards | lever | comeet (needs token) | comeet_hosted (slug + uid)
+#        next_data | amazon | microsoft | elbit | rafael | html_links (generic, best effort)
+# Check any source:  python -m jobagent check-scrapers --company "<name>" --details
+
+companies:
+  # ================================================================ Tech giants & R&D centers
+  - name: NVIDIA
+    type: workday
+    enabled: true
+    verified: true
+    host: nvidia.wd5.myworkdayjobs.com
+    tenant: nvidia
+    site: NVIDIAExternalCareerSite
+    search_texts: ["student Israel", "intern Israel", "junior Israel", "new college graduate Israel", "graduate 2027 Israel", "Israel"]
+    max_pages: 15
+
+  - name: Microsoft
+    type: microsoft
+    enabled: true
+    verified: true
+    location: Israel
+    queries: ["student", "intern", "graduate", "new grad", ""]
+    max_pages: 10
+
+  - name: Google
+    type: html_links
+    enabled: true
+    verified: false
+    list_urls:
+      - "https://www.google.com/about/careers/applications/jobs/results?location=Israel"
+      - "https://www.google.com/about/careers/applications/jobs/results?location=Israel&page=2"
+      - "https://www.google.com/about/careers/applications/jobs/results?location=Israel&page=3"
+      - "https://www.google.com/about/careers/applications/jobs/results?location=Israel&q=student"
+    link_regex: "jobs/results/(\\d+)-[a-z0-9-]+"
+    base_url: "https://www.google.com/about/careers/applications/"
+    default_location: "Israel"
+    fetch_details: true
+
+  - name: Amazon / AWS
+    type: amazon
+    enabled: true
+    verified: true
+    country: ISR
+    queries: [""]
+    max_pages: 3
+
+  - name: Apple
+    type: html_links
+    enabled: true
+    verified: true
+    list_urls:
+      - "https://jobs.apple.com/en-il/search?location=israel-ISR"
+      - "https://jobs.apple.com/en-il/search?location=israel-ISR&page=2"
+      - "https://jobs.apple.com/en-il/search?location=israel-ISR&page=3"
+    link_regex: "/en-il/details/([0-9A-Za-z-]+)/[a-z0-9-]+"
+    base_url: "https://jobs.apple.com"
+    default_location: "Israel"
+    fetch_details: true
+
+  - name: Salesforce
+    type: workday
+    enabled: true
+    verified: true
+    host: salesforce.wd12.myworkdayjobs.com
+    tenant: salesforce
+    site: External_Career_Site
+    search_texts: ["student Israel", "intern Israel", "Israel"]
+    max_pages: 6
+
+  - name: Intel
+    type: workday
+    enabled: true
+    verified: true
+    host: intel.wd1.myworkdayjobs.com
+    tenant: intel
+    site: External
+    search_texts: ["student Israel", "intern Israel", "junior Israel", "graduate Israel", "2027 Israel", "Israel"]
+    max_pages: 10
+
+  # Meta: no public jobs API (GraphQL behind login) - not covered.
+
+  # ================================================================ Cyber & security
+  - name: Palo Alto Networks
+    type: html_links
+    enabled: true
+    verified: true
+    list_urls:
+      - "https://jobs.paloaltonetworks.com/en/location/israel-jobs/47263/294640/2"
+      - "https://jobs.paloaltonetworks.com/en/location/israel-jobs/47263/294640/2/2"
+      - "https://jobs.paloaltonetworks.com/en/location/israel-jobs/47263/294640/2/3"
+      - "https://jobs.paloaltonetworks.com/en/location/israel-jobs/47263/294640/2/4"
+    link_regex: "/en/job/[^\"'#?]+/47263/(\\d+)"
+    base_url: "https://jobs.paloaltonetworks.com"
+    default_location: "Israel"
+    fetch_details: true
+
+  - name: CrowdStrike
+    type: workday
+    enabled: true
+    verified: true
+    host: crowdstrike.wd5.myworkdayjobs.com
+    tenant: crowdstrike
+    site: crowdstrikecareers
+    search_texts: ["Israel"]
+    max_pages: 3
+
+  - name: Forter
+    type: greenhouse
+    enabled: true
+    verified: true
+    board: forter
+
+  - name: Greenhouse companies
+    type: greenhouse_boards
+    enabled: true
+    verified: true
+    boards:
+      - {board: wizinc, name: Wiz}
+      - {board: island, name: Island}
+      - {board: rubrik, name: Rubrik}
+      - {board: appsflyer, name: AppsFlyer}
+      - {board: nice, name: NICE}
+      - {board: fireblocks, name: Fireblocks}
+      - {board: payoneer, name: Payoneer}
+      - {board: riskified, name: Riskified}
+      - {board: catonetworks, name: Cato Networks}
+      - {board: similarweb, name: Similarweb}
+      - {board: pagaya, name: Pagaya}
+      - {board: axonius, name: Axonius}
+      - {board: orcasecurity, name: Orca Security}
+      - {board: melio, name: Melio}
+      - {board: transmitsecurity, name: Transmit Security}
+      - {board: lightricks, name: Lightricks}
+
+  - name: Cyera
+    type: comeet_hosted
+    enabled: true
+    verified: true
+    slug: cyera
+    company_uid: "17.008"
+
+  - name: Silverfort
+    type: comeet
+    enabled: true
+    verified: true
+    company_uid: "54.007"
+    token: "45715B315B38AE22B8D051A0A457D051E61"
+
+  - name: Coralogix
+    type: comeet
+    enabled: true
+    verified: true
+    company_uid: "06.004"
+    token: "604241801E141E1460430200604604"
+
+  - name: Noma Security
+    type: html_links
+    enabled: true
+    verified: true
+    list_urls: ["https://noma.security/careers"]
+    link_regex: "/positions/(position-[0-9a-f]{2}_[0-9a-f]{3})"
+    base_url: "https://noma.security"
+    default_location: "Tel Aviv, Israel"
+    fetch_details: true
+
+  # ================================================================ AI, data & Israeli products
+  - name: AI21 Labs
+    type: comeet
+    enabled: true
+    verified: true
+    company_uid: "E6.001"
+    token: "6E12946DC230276E13DE93708294637083708"
+
+  - name: Explorium
+    type: comeet
+    enabled: true
+    verified: true
+    company_uid: "B4.00E"
+    token: "4BE17B61C744BE1C7497C4BE12F817B612F8"
+
+  - name: monday.com
+    type: next_data
+    enabled: true
+    verified: true
+    url: "https://monday.com/careers"
+    job_url_template: "https://monday.com/careers/{uid}"
+
+  - name: Qodo
+    type: html_links
+    enabled: true
+    verified: true
+    list_urls: ["https://www.qodo.ai/careers/"]
+    link_regex: "/careers/co/[^/\"]+/([0-9A-F]{2}\\.[0-9A-F]{3})[^/\"]*/"
+    base_url: "https://www.qodo.ai"
+    default_location: ""
+    fetch_details: true
+
+  # Not covered yet (no machine-readable job list found): WSC Sports, Hailo, Optibus, Mobileye,
+  # Dream Security, Kela, Classiq, Meta. Check their sites manually or ask Claude to add them.
+
+  # ================================================================ Defense
+  - name: Rafael
+    type: rafael
+    enabled: false         # Rafael's site blocks automated requests (bot protection). Check manually:
+                           # https://career.rafael.co.il  (most student roles there are in the Krayot / Misgav anyway)
+    verified: true
+
+  - name: Elbit Systems
+    type: elbit
+    enabled: true
+    verified: true
+
+  # ================================================================ Disabled
+  - name: The Muse (all companies, Israel)
+    type: themuse
+    enabled: false         # 403 from your network
+    locations: ["Tel Aviv, Israel"]
+    levels: ["Internship", "Entry Level"]
